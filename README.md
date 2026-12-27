@@ -114,10 +114,6 @@ actions while making the file private.
    switched over, delete the original file from `/config/www/`. Open the
    old URL in a private browser window. You should see "Not Found" (404).
 
-**Already using Garmin Menu 0.1.0?** Copy the menu to the private folder
-before updating if it's still in `www`. Your existing menu URL and key
-stay the same. Skip step 2 and test the download after updating.
-
 ## Help with setup and downloads
 
 **The watch says "URL not found" (404).** Check both addresses in

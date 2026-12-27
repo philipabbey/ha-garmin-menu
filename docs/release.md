@@ -15,10 +15,10 @@
 
 - [ ] Review the Git history and author email before publishing. Confirm
   that only generic examples and demo screenshots are present.
-- [ ] Verify the [test matrix](../CONTRIBUTING.md) and run a clean install,
-  a private 0.1.0 upgrade and a fresh download on a physical watch. Verify
-  the key survives upgrade and changing files. Replace one key and check
-  the old key fails while another watch still works.
+- [ ] Verify the [test matrix](../CONTRIBUTING.md), run a clean install and
+  test a fresh download on a physical watch. Verify that changing the menu
+  file preserves the key. Replace one key and check that the old key fails
+  while another watch still works.
 - [ ] Set the manifest version and release tag to `0.2.0`. Use the
   [release notes](release-notes-0.2.0.md). Check the README, changelog,
   MIT license, diagnostics and branding before tagging.
