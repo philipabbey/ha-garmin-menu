@@ -1,0 +1,20 @@
+{
+  "domain": "garmin_menu",
+  "name": "Garmin Menu",
+  "categories": [
+    "buttons_remotes"
+  ],
+  "codeowners": [
+    "@tjuuljensen"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/tjuuljensen/ha-garmin-menu#readme",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/tjuuljensen/ha-garmin-menu/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

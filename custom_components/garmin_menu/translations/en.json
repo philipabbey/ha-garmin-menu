@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Add a watch menu",
+        "description": "Create a JSON file in `/config/data/garmin/` first. Use a different name for each watch. Several watches can share a file.",
+        "data": {
+          "name": "Watch name",
+          "filename": "Menu filename"
+        }
+      },
+      "key": {
+        "title": "Save your menu key",
+        "description": "Copy this key to a password manager before submitting. You cannot see it again.\n\n`{menu_key}`\n\nIn Connect IQ, use `X-Garmin-Menu-Key` as the header name and this key as its value. Set the menu URL to your trusted Home Assistant HTTPS address followed by `/api/garmin_menu`."
+      },
+      "reconfigure": {
+        "title": "Manage watch menu",
+        "description": "Successful menu responses since load: **{count}**  \nLast served: **{last}**\n\nChanging the file keeps your key. To issue a new key, select the checkbox and confirm on the next screen.",
+        "data": {
+          "filename": "Menu filename",
+          "rotate_key": "Replace this watch’s key"
+        }
+      },
+      "replace": {
+        "title": "Confirm key replacement",
+        "description": "Save this new value for `X-Garmin-Menu-Key` before submitting.\n\n`{menu_key}`\n\nSubmitting revokes the old key. Update Connect IQ and refresh the menu cache. Cancel to keep the current settings."
+      }
+    },
+    "error": {
+      "invalid_name": "Enter a distinct watch name of up to 64 characters.",
+      "invalid_filename": "Use a short name such as watch.json with letters, digits, hyphens or underscores. Start with a letter or digit.",
+      "missing_menu": "File missing. Create the JSON file in /config/data/garmin/ and try again.",
+      "invalid_menu": "Use a readable UTF-8 JSON object with an items list, at most 1 MiB. Links are not supported."
+    },
+    "abort": {
+      "already_configured": "This watch name is already in use. Choose another name or reconfigure the existing entry.",
+      "reconfigure_successful": "Watch menu updated.",
+      "unchanged": "No settings changed."
+    }
+  }
+}

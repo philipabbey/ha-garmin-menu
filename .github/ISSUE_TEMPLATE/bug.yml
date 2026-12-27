@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a problem without sharing private menu data.
+body:
+  - type: markdown
+    attributes:
+      value: "Use private vulnerability reporting for security issues. Omit keys, URLs, real menus, logs and screenshots of credentials."
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant, Garmin Menu and Connect IQ app versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What happened and what did you expect?
+      description: Include reproducible steps with fictional data, HTTP status and whether you cleared the menu cache.
+    validations:
+      required: true

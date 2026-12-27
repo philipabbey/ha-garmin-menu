@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Tilføj en urmenu",
+        "description": "Opret først en JSON-fil i `/config/data/garmin/`. Giv hvert ur et unikt navn. Flere ure kan bruge samme fil.",
+        "data": {
+          "name": "Urets navn",
+          "filename": "Menuens filnavn"
+        }
+      },
+      "key": {
+        "title": "Gem din menunøgle",
+        "description": "Kopiér nøglen til en adgangskodeadministrator, før du fortsætter. Du kan ikke se den igen.\n\n`{menu_key}`\n\nBrug `X-Garmin-Menu-Key` som headernavn i Connect IQ og nøglen som værdi. Angiv HTTPS-adressen på din betroede Home Assistant-server efterfulgt af `/api/garmin_menu` som menuens URL."
+      },
+      "reconfigure": {
+        "title": "Administrer urmenu",
+        "description": "Antal vellykkede menusvar siden indlæsning: **{count}**  \nSeneste svar: **{last}**\n\nDu beholder nøglen, når du skifter fil. Markér feltet, og bekræft på næste skærm, hvis du vil have en ny nøgle.",
+        "data": {
+          "filename": "Menuens filnavn",
+          "rotate_key": "Udskift nøglen til dette ur"
+        }
+      },
+      "replace": {
+        "title": "Bekræft udskiftning af nøgle",
+        "description": "Gem den nye værdi til `X-Garmin-Menu-Key`, før du fortsætter.\n\n`{menu_key}`\n\nNår du bekræfter, holder den gamle nøgle op med at virke. Opdater Connect IQ, og ryd menuens cache. Annuller for at beholde de nuværende indstillinger."
+      }
+    },
+    "error": {
+      "invalid_name": "Angiv et unikt navn på op til 64 tegn.",
+      "invalid_filename": "Brug et kort navn som ur.json med bogstaver, tal, bindestreger eller understregninger. Begynd med et bogstav eller tal.",
+      "missing_menu": "Filen mangler. Opret JSON-filen i /config/data/garmin/, og prøv igen.",
+      "invalid_menu": "Brug et læsbart UTF-8-kodet JSON-objekt med en items-liste på højst 1 MiB. Links understøttes ikke."
+    },
+    "abort": {
+      "already_configured": "Navnet er allerede i brug. Vælg et andet navn, eller skift indstillinger for det eksisterende ur.",
+      "reconfigure_successful": "Urmenuen er opdateret.",
+      "unchanged": "Ingen indstillinger blev ændret."
+    }
+  }
+}

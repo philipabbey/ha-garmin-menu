@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Garmin Menu</title>
+  <rect x="76" y="0" width="104" height="256" rx="22" fill="#087f82"/>
+  <path d="M92 0h72v256H92z" fill="#10b3a5"/>
+  <rect x="220" y="103" width="20" height="50" rx="9" fill="#087f82"/>
+  <circle cx="124" cy="128" r="108" fill="#11314c"/>
+  <circle cx="124" cy="128" r="94" fill="#092238" stroke="#52e3ca" stroke-width="6"/>
+  <path d="M104 85h48M104 128h69M104 171h35" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <g fill="#52e3ca">
+    <circle cx="74" cy="85" r="9"/><circle cx="74" cy="128" r="9"/>
+    <circle cx="74" cy="171" r="9"/>
+  </g>
+  <circle cx="195" cy="196" r="49" fill="#ffbf52" stroke="#11314c" stroke-width="8"/>
+  <path d="M181 191v-9a14 14 0 0 1 28 0v9" fill="none" stroke="#092238" stroke-width="8"/>
+  <rect x="172" y="187" width="46" height="34" rx="6" fill="#092238"/>
+  <circle cx="195" cy="203" r="5" fill="#ffbf52"/>
+</svg>

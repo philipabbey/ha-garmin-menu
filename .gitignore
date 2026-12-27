@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ruff_cache/
+/dist/
+/config/
+.storage/
+.env
+secrets.yaml
+garmin_iq_menu.json
+!/examples/garmin_iq_menu.json
