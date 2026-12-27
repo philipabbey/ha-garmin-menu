@@ -17,6 +17,9 @@ to read states and run actions.
 
 ## Install
 
+If your menu URL contains `/local/`, [copy your menu to private storage](#upgrade-from-an-unauthenticated-configuration)
+before you install Garmin Menu.
+
 You need Home Assistant 2025.1.4 or newer, a trusted HTTPS address reachable
 from the watch or paired phone, and a free custom header in Connect IQ.
 
@@ -30,15 +33,15 @@ from the watch or paired phone, and a free custom header in Connect IQ.
   the [release](https://github.com/tjuuljensen/ha-garmin-menu/releases) into
   `/config/custom_components/`.
 
-Restart Home Assistant once after installation. If upgrading from 0.1.0,
-read the [upgrade instructions](#upgrade-from-010) first.
+Restart Home Assistant once after installation.
 
 ## Set up your first watch
 
 1. Create `/config/data/garmin/`. Save your menu there as
    `garmin_iq_menu.json`. You can start with the
    [example menu](examples/garmin_iq_menu.json). Replace the example light
-   and temperature sensor with your entity IDs.
+   and temperature sensor with your entity IDs. For more ideas, see the
+   [GarminHomeAssistant menu guide](https://github.com/house-of-abbey/GarminHomeAssistant#dashboard-definition).
 2. Go to **Settings > Devices & services > Add integration > Garmin Menu**.
    Give the watch a distinct name. Enter just the filename and select **Submit**.
 3. Save the displayed key privately, then submit to finish setup. Home Assistant
@@ -60,10 +63,9 @@ use either free pair of name and value fields.
 | User supplied HTTP-Header 1: Name | `X-Garmin-Menu-Key` |
 | User supplied HTTP-Header 1: Value | The key alone, without quotes or a Bearer prefix |
 
-Enable **Clear the existing cache next time**. Save, sync and reopen the watch
-app. Check a live value and an action. Open **Reconfigure** in HA and check
-the response count. When migrating from a public menu, remove the old file
-from `www` after testing and verify its old URL returns 404.
+Enable **Clear the existing cache next time**. Save the settings, sync your
+watch and reopen the watch app. Check that the menu appears and shows a
+current value, such as the temperature.
 
 **Keep the key private.** Connect IQ displays the value and can send custom
 headers with other requests. Use only trusted HTTPS destinations for both
@@ -90,31 +92,53 @@ for a machine-readable copy.
 - To revoke access immediately, disable or delete the watch entry. The JSON
   stays on disk and other watches keep working.
 
-## Menu files and troubleshooting
+## Upgrade from an unauthenticated configuration
 
-Use a regular UTF-8 JSON file up to 1 MiB with an object containing an
-`items` array. Use 1 to 120 ASCII letters, digits, hyphens or underscores
-before `.json`, starting with a letter or digit. Subfolders, links and
-paths outside the private directory are rejected. The watch may have a
-smaller memory limit. See the [menu format](https://github.com/house-of-abbey/GarminHomeAssistant#dashboard-definition)
-for supported items.
+If your watch downloads its menu from a URL like
+`https://your-ha-host/local/garmin/garmin_iq_menu.json`, anyone who can
+reach that address can read the menu. You can keep your menu layout and
+actions while making the file private.
 
-| Symptom | Check |
-| --- | --- |
-| Invalid flow specified | Close the stale setup dialog, refresh HA and start again. Save the key from the new flow. |
-| HTTP 401 | Expected in a browser without the key. Check the header, enabled entry and current key on the watch. |
-| HTTP 404 | Check the URL, installation, restart and presence of a configured entry. |
-| HTTP 503 | Check file location, permissions, size and JSON structure. |
-| Watch shows the old menu | Clear the cache in Connect IQ and verify the response time advances. |
+1. **Copy your menu.** Back up Home Assistant. Create `/config/data/garmin/`
+   and copy your existing menu there as `garmin_iq_menu.json`. Leave the
+   original in `/config/www/` until you've tested the private copy.
+2. **Connect your watch.** [Install Garmin Menu](#install) and complete
+   steps 2 and 3 of [Set up your first watch](#set-up-your-first-watch).
+   Follow the [Connect IQ settings](#connect-iq-settings) to change the menu
+   URL and add the key. Keep your Home Assistant API URL and access token.
+3. **Check the download.** After clearing the cache and syncing, reopen
+   the watch app and check that your menu appears. In Home Assistant, open
+   **Garmin Menu**, then **⋮ > Reconfigure** next to your watch. Check that
+   the last response time matches your test.
+4. **Remove the public copy.** Once every watch using the old URL has
+   switched over, delete the original file from `/config/www/`. Open the
+   old URL in a private browser window. You should see "Not Found" (404).
 
-## Upgrade from 0.1.0
+**Already using Garmin Menu 0.1.0?** Copy the menu to the private folder
+before updating if it's still in `www`. Your existing menu URL and key
+stay the same. Skip step 2 and test the download after updating.
 
-Back up the integration and HA configuration before upgrading. Existing
-entries keep their key and URL. They now read only
-`/config/data/garmin/garmin_iq_menu.json`. If you used the public file
-option, copy your file into that private location **before** upgrading.
-A missing file produces 503. There is no public fallback or automatic
-deletion. After a successful refresh, remove any old copy from `www`.
+## Help with setup and downloads
+
+**The watch says "URL not found" (404).** Check both addresses in
+[Connect IQ settings](#connect-iq-settings). The Home Assistant API URL
+should end in `/api` and the menu URL in `/api/garmin_menu`. Neither should
+have a final slash. Save, sync and reopen the watch app.
+
+**The watch still shows the old menu.** In Connect IQ, enable **Clear the
+existing cache next time**, save and sync. Close and reopen the watch app.
+
+**You see error 401 on your watch.** Check that `X-Garmin-Menu-Key`
+and the key for this watch are in the same pair of name and value fields.
+If you see this message in a browser, that's expected. Your browser
+doesn't send the watch's key.
+
+**Home Assistant can't read the menu (503).** Check that the filename in
+**Reconfigure** matches the file in `/config/data/garmin/` exactly. If you
+recently edited the menu, compare it with the [example menu](examples/garmin_iq_menu.json).
+
+**Setup says "Invalid flow specified".** Close the setup window, refresh
+Home Assistant and start setup again. Save the new key before finishing.
 
 [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Report a bug](https://github.com/tjuuljensen/ha-garmin-menu/issues)
 
