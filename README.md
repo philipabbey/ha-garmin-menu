@@ -23,17 +23,14 @@ before you install Garmin Menu.
 You need Home Assistant 2025.1.4 or newer, a trusted HTTPS address reachable
 from the watch or paired phone, and a free custom header in Connect IQ.
 
+- **HACS** (Home Assistant before 2026.11). Open **HACS**, search for
+  **Garmin Menu**, open the result and select **Download**. Restart Home Assistant.
 - **Marketplace** (Home Assistant 2026.11 and newer). Open **Settings >
-  Marketplace > Add from link**, enter `tjuuljensen/ha-garmin-menu`, select
-  **Add**, then install **Garmin Menu**.
-- **HACS** (earlier releases). Open **HACS > ⋮ > Custom repositories**.
-  Add `https://github.com/tjuuljensen/ha-garmin-menu` as an **Integration**,
-  then find and download **Garmin Menu**.
+  Marketplace**, search for **Garmin Menu**, open the result and select
+  **Install**. Restart Home Assistant if prompted.
 - **Manual**. Copy the complete `custom_components/garmin_menu` folder from
   the [release](https://github.com/tjuuljensen/ha-garmin-menu/releases) into
-  `/config/custom_components/`.
-
-Restart Home Assistant once after installation.
+  `/config/custom_components/` and restart Home Assistant.
 
 ## Set up your first watch
 
@@ -45,8 +42,7 @@ Restart Home Assistant once after installation.
 2. Go to **Settings > Devices & services > Add integration > Garmin Menu**.
    Give the watch a distinct name. Enter just the filename and select **Submit**.
 3. Save the displayed key privately, then submit to finish setup. Home Assistant
-   retains a digest and cannot show the key again. Do not share a screenshot
-   of this step.
+   retains a digest and cannot show the key again.
 
 <img src="docs/assets/setup.png" width="480" alt="Home Assistant setup with the watch name and menu filename">
 
