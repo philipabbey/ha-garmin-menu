@@ -36,13 +36,14 @@ from the watch or paired phone, and a free custom header in Connect IQ.
 
 1. Create `/config/data/garmin/`. Save your menu there as
    `garmin_iq_menu.json`. You can start with the
-   [example menu](examples/garmin_iq_menu.json). Replace the example light
-   and temperature sensor with your entity IDs. For more ideas, see the
-   [GarminHomeAssistant menu guide](https://github.com/house-of-abbey/GarminHomeAssistant#dashboard-definition).
+   [example menu](https://github.com/house-of-abbey/GarminHomeAssistant/blob/main/config.small.json),
+   this uses two entities available in all Home Assistant installations by default.
 2. Go to **Settings > Devices & services > Add integration > Garmin Menu**.
    Give the watch a distinct name. Enter just the filename and select **Submit**.
 3. Save the displayed key privately, then submit to finish setup. Home Assistant
    retains a digest and cannot show the key again.
+4. Once you have your menu displaying correctly, you can customise it using the 
+   [GarminHomeAssistant menu guide](https://github.com/house-of-abbey/GarminHomeAssistant#dashboard-definition).
 
 <img src="docs/assets/setup.png" width="480" alt="Home Assistant setup with the watch name and menu filename">
 
