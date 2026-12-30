@@ -1,15 +1,20 @@
 {
-  "title": "Home",
+  "$schema": "https://raw.githubusercontent.com/house-of-abbey/GarminHomeAssistant/main/config.schema.json",
+  "title": "Small",
+  "glance": {
+    "type": "info",
+    "content": "Sun: {{ state_translated('sun.sun') }}"
+  },
   "items": [
     {
-      "name": "Living room",
-      "type": "toggle",
-      "entity": "light.living_room"
+      "name": "Sun",
+      "type": "info",
+      "content": "{{ state_translated('sun.sun') }}"
     },
     {
-      "name": "Temperature",
-      "type": "template",
-      "content": "{{ states('sensor.outdoor_temperature') }} °C"
+      "name": "Weather",
+      "type": "info",
+      "content": "{{ state_translated('weather.forecast_home') }}"
     }
   ]
 }
